@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://tgesf76n63wl"]
+
+[ext_resource type="Script" uid="uid://cvriyd2rn4ye2" path="res://coin.gd" id="1_0t63x"]
+[ext_resource type="Texture2D" uid="uid://n28qm3lllo3m" path="res://textures/kenney_1-bit-platformer-pack/Tiles/Transparent/tile_0002.png" id="2_0t63x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oi3di"]
+size = Vector2(25, 24)
+
+[node name="Coin" type="Area2D" unique_id=1120861964]
+script = ExtResource("1_0t63x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=828512077]
+position = Vector2(6.5, 6)
+shape = SubResource("RectangleShape2D_oi3di")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1009705887]
+position = Vector2(6.1250005, 5.641936)
+scale = Vector2(1.4843751, 1.385187)
+texture = ExtResource("2_0t63x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
