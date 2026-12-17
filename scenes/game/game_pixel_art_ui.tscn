@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://di453yuda7u5s"]
+
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="1_t53fm"]
+[ext_resource type="PackedScene" uid="uid://y5yhxiqujnwq" path="res://scenes/windows/pause_menu.tscn" id="2_tt8ce"]
+[ext_resource type="Script" uid="uid://bbymrin0cm704" path="res://addons/maaacks_game_template/extras/scripts/level_loader.gd" id="3_w6dhj"]
+[ext_resource type="Script" uid="uid://b7ktiksw1wt1j" path="res://scripts/level_and_state_manager.gd" id="4_8yuu4"]
+[ext_resource type="PackedScene" uid="uid://0e4kvoi6jmbf" path="res://scenes/windows/game_won_window.tscn" id="5_48bbn"]
+[ext_resource type="PackedScene" uid="uid://dd5fnywle130f" path="res://scenes/windows/level_lost_window.tscn" id="6_mllto"]
+[ext_resource type="PackedScene" uid="uid://djmufun37orpn" path="res://scenes/windows/level_won_window.tscn" id="7_dh7ef"]
+[ext_resource type="Script" uid="uid://wjq7li836lwj" path="res://addons/maaacks_game_template/extras/scripts/scene_lister.gd" id="8_c3obe"]
+[ext_resource type="Script" uid="uid://cdtitl4y31sa" path="res://scenes/game/scripts/configurable_sub_viewport.gd" id="9_oftkb"]
+[ext_resource type="PackedScene" uid="uid://drdu6nupxsdpc" path="res://scenes/loading_screens/level_loading_screen.tscn" id="10_t53fm"]
+
+[node name="GamePixelArtUI" type="Node" unique_id=824648486]
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=986713811]
+process_mode = 3
+autoplay = true
+
+[node name="PauseMenuController" type="Node" parent="." unique_id=1685173287 node_paths=PackedStringArray("focused_viewport")]
+script = ExtResource("1_t53fm")
+pause_menu_packed = ExtResource("2_tt8ce")
+focused_viewport = NodePath("../ViewportContainer/ConfigurableSubViewport")
+
+[node name="LevelLoader" type="Node" parent="." unique_id=1047451806 node_paths=PackedStringArray("level_container", "level_loading_screen")]
+script = ExtResource("3_w6dhj")
+level_container = NodePath("../ViewportContainer/ConfigurableSubViewport")
+level_loading_screen = NodePath("../LevelLoadingScreen")
+
+[node name="LevelManager" type="Node" parent="." unique_id=1350972375 node_paths=PackedStringArray("level_loader", "scene_lister")]
+script = ExtResource("4_8yuu4")
+level_loader = NodePath("../LevelLoader")
+starting_level_path = "res://scenes/game/levels/level_1.tscn"
+scene_lister = NodePath("SceneLister")
+game_won_scene = ExtResource("5_48bbn")
+level_lost_scene = ExtResource("6_mllto")
+level_won_scene = ExtResource("7_dh7ef")
+
+[node name="SceneLister" type="Node" parent="LevelManager" unique_id=673614733]
+script = ExtResource("8_c3obe")
+files = Array[String](["res://level1.tscn"])
+directory = "res://scenes/game/levels"
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="." unique_id=1831513653]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="ConfigurableSubViewport" type="SubViewport" parent="ViewportContainer" unique_id=204786699]
+handle_input_locally = false
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+script = ExtResource("9_oftkb")
+
+[node name="LevelLoadingScreen" parent="." unique_id=1716792690 instance=ExtResource("10_t53fm")]

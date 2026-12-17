@@ -11,9 +11,23 @@ config_version=5
 [application]
 
 config/name="In The Stars"
-run/main_scene="uid://b7u35cqrn0fyg"
+run/main_scene="res://scenes/opening/opening.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+MusicController="*res://addons/maaacks_music_controller/base/scenes/autoloads/music_controller.tscn"
+SceneLoader="*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
+UISoundController="*res://addons/maaacks_ui_sound_controller/base/scenes/autoloads/ui_sound_controller.tscn"
+
+[clean_copy_examples]
+
+examples_paths=Array[String](["res://addons/maaacks_game_template/examples/", "res://addons/maaacks_scene_loader/examples/"])
+replace_strings=Dictionary[String, String]({
+"StateExample": "State"
+})
+copy_path="res://"
 
 [display]
 
@@ -22,11 +36,12 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
 
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom="res://resources/themes/gravity.tres"
 
 [input]
 
@@ -166,9 +181,43 @@ moveRight={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://addons/maaacks_game_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.fr.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_CN.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_TW.translation")
+
+[maaacks_game_template]
+
+disable_install_wizard=true
+main_menu_scene_path="res://scenes/menus/main_menu/main_menu.tscn"
+game_scene_path="res://scenes/game/game.tscn"
+ending_scene_path="res://scenes/end_credits/end_credits.tscn"
+copy_path="res://"
+
+[maaacks_music_controller]
+
+disable_install_audio_busses=true
+
+[maaacks_scene_loader]
+
+loading_scene_path="res://scenes/loading_screens/loading_screen.tscn"
+
+[maaacks_ui_sound_controller]
+
+disable_install_audio_busses=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
+
+[plugin_updater]
+
+plugins={
+"res://addons/maaacks_game_template/": "https://github.com/Maaack/Godot-Game-Template",
+"res://addons/maaacks_music_controller/": "https://github.com/Maaack/Godot-Music-Controller",
+"res://addons/maaacks_scene_loader/": "https://github.com/Maaack/Godot-Scene-Loader",
+"res://addons/maaacks_ui_sound_controller/": "https://github.com/Maaack/Godot-UI-Sound-Controller",
+"res://addons/plugin_updater/": "https://github.com/Maaack/Godot-Plugin-Updater"
+}
 
 [rendering]
 
