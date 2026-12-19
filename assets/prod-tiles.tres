@@ -1,17 +1,11 @@
-[gd_scene format=4 uid="uid://b7u35cqrn0fyg"]
+[gd_resource type="TileSet" format=3 uid="uid://dluh4i70qay44"]
 
-[ext_resource type="Script" uid="uid://dvu72yjorolq4" path="res://level_1.gd" id="1_crycw"]
-[ext_resource type="Texture2D" uid="uid://l0s5vwahr78j" path="res://textures/kenney_pattern-pack-pixel/Tilemap/tilemap_color.png" id="1_v8kj3"]
-[ext_resource type="Texture2D" uid="uid://wi5nv7updb8k" path="res://textures/kenney_1-bit-platformer-pack/Tilemap/monochrome_tilemap.png" id="2_crycw"]
-[ext_resource type="PackedScene" uid="uid://jfcyv8scvool" path="res://player.tscn" id="3_i2041"]
-[ext_resource type="PackedScene" uid="uid://tgesf76n63wl" path="res://coin.tscn" id="4_xy4tn"]
-[ext_resource type="Script" uid="uid://cj4sqo884iysv" path="res://level_area.gd" id="5_usj0q"]
-[ext_resource type="Script" uid="uid://dlqx0cis2lg06" path="res://scenes/game/scripts/tutorial_manager.gd" id="7_xy4tn"]
-[ext_resource type="PackedScene" uid="uid://bg1bl0vuapjeg" path="res://scenes/game/tutorials/tutorial_1.tscn" id="8_usj0q"]
+[ext_resource type="Texture2D" uid="uid://l0s5vwahr78j" path="res://textures/kenney_pattern-pack-pixel/Tilemap/tilemap_color.png" id="1_f8tyr"]
+[ext_resource type="Texture2D" uid="uid://wi5nv7updb8k" path="res://textures/kenney_1-bit-platformer-pack/Tilemap/monochrome_tilemap.png" id="2_mk8po"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0b4ue"]
 resource_name = "prodotyping"
-texture = ExtResource("1_v8kj3")
+texture = ExtResource("1_f8tyr")
 separation = Vector2i(1, 1)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -142,7 +136,7 @@ separation = Vector2i(1, 1)
 7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oi3di"]
-texture = ExtResource("2_crycw")
+texture = ExtResource("2_mk8po")
 separation = Vector2i(1, 1)
 0:0/0 = 0
 1:0/0 = 0
@@ -778,7 +772,7 @@ separation = Vector2i(1, 1)
 19:19/0/terrain_set = 2
 19:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
-[sub_resource type="TileSet" id="TileSet_oi3di"]
+[resource]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 2
 terrain_set_0/terrain_0/name = "ground 3x3"
@@ -793,41 +787,3 @@ terrain_set_2/terrain_0/name = "Terrain 0"
 terrain_set_2/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_0b4ue")
 sources/1 = SubResource("TileSetAtlasSource_oi3di")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0b4ue"]
-size = Vector2(1977, 672)
-
-[node name="level1" type="Node2D" unique_id=2034059574]
-script = ExtResource("1_crycw")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1047123312]
-position = Vector2(68, 38)
-tile_map_data = PackedByteArray("AAAWABYAAQAMAAsAAAAWABUAAQAMAAkAAAAVABYAAQALAAsAAAAVABUAAQALAAkAAAAUABYAAQALAAsAAAAUABUAAQALAAkAAAATABYAAQALAAsAAAATABUAAQALAAkAAAASABYAAQALAAsAAAASABUAAQALAAkAAAARABYAAQALAAsAAAARABUAAQALAAkAAAAQABYAAQALAAsAAAAQABUAAQALAAkAAAAPABYAAQALAAsAAAAPABUAAQALAAkAAAAOABYAAQALAAsAAAAOABUAAQALAAkAAAANABYAAQALAAsAAAANABUAAQALAAkAAAAMABYAAQALAAsAAAAMABUAAQALAAkAAAALABYAAQALAAsAAAALABUAAQALAAkAAAAKABYAAQALAAsAAAAKABUAAQALAAkAAAAJABYAAQALAAsAAAAJABUAAQALAAkAAAAIABYAAQALAAsAAAAIABUAAQALAAkAAAAHABYAAQALAAsAAAAHABUAAQALAAkAAAAGABYAAQALAAsAAAAGABUAAQALAAkAAAAFABYAAQALAAsAAAAFABUAAQALAAkAAAAEABYAAQALAAsAAAAEABUAAQALAAkAAAADABYAAQALAAsAAAADABUAAQALAAkAAAACABYAAQALAAsAAAACABUAAQALAAkAAAABABYAAQALAAsAAAABABUAAQALAAkAAAAAABYAAQALAAsAAAAAABUAAQALAAkAAAD//xYAAQALAAsAAAD//xUAAQALAAkAAAD+/xYAAQAKAAsAAAD+/xUAAQAKAAkAAAAuABYAAQAMAAsAAAAuABUAAQAMAAkAAAAtABYAAQALAAsAAAAtABUAAQALAAkAAAAsABYAAQALAAsAAAAsABUAAQALAAkAAAArABYAAQALAAsAAAArABUAAQALAAkAAAAqABYAAQALAAsAAAAqABUAAQALAAkAAAApABYAAQALAAsAAAApABUAAQALAAkAAAAoABYAAQALAAsAAAAoABUAAQALAAkAAAAnABYAAQALAAsAAAAnABUAAQALAAkAAAAmABYAAQALAAsAAAAmABUAAQALAAkAAAAlABYAAQALAAsAAAAlABUAAQALAAkAAAAkABYAAQALAAsAAAAkABUAAQALAAkAAAAjABYAAQALAAsAAAAjABUAAQALAAkAAAAiABYAAQALAAsAAAAiABUAAQALAAkAAAAhABYAAQALAAsAAAAhABUAAQALAAkAAAAgABYAAQALAAsAAAAgABUAAQALAAkAAAAfABYAAQALAAsAAAAfABUAAQALAAkAAAAeABYAAQALAAsAAAAeABUAAQALAAkAAAAdABYAAQALAAsAAAAdABUAAQALAAkAAAAcABYAAQALAAsAAAAcABUAAQALAAkAAAAbABYAAQAKAAsAAAAbABUAAQAKAAkAAAA3ABEAAQAMAAsAAAA3ABAAAQAMAAkAAAA2ABEAAQALAAsAAAA2ABAAAQALAAkAAAA1ABEAAQALAAsAAAA1ABAAAQALAAkAAAA0ABEAAQALAAsAAAA0ABAAAQALAAkAAAAzABEAAQALAAsAAAAzABAAAQALAAkAAAAyABEAAQALAAsAAAAyABAAAQALAAkAAAAxABEAAQALAAsAAAAxABAAAQALAAkAAAAwABEAAQAKAAsAAAAwABAAAQAKAAkAAABDABgAAQAMAAsAAABDABcAAQAMAAoAAABDABYAAQAMAAoAAABDABUAAQAMAAoAAABDABQAAQAMAAkAAABCABgAAQALAAsAAABCABcAAQALAAoAAABCABYAAQALAAoAAABCABUAAQALAAoAAABCABQAAQALAAkAAABBABgAAQALAAsAAABBABcAAQALAAoAAABBABYAAQALAAoAAABBABUAAQALAAoAAABBABQAAQALAAkAAABAABgAAQALAAsAAABAABcAAQALAAoAAABAABYAAQALAAoAAABAABUAAQALAAoAAABAABQAAQALAAkAAAA/ABgAAQALAAsAAAA/ABcAAQALAAoAAAA/ABYAAQALAAoAAAA/ABUAAQALAAoAAAA/ABQAAQALAAkAAAA+ABgAAQALAAsAAAA+ABcAAQALAAoAAAA+ABYAAQALAAoAAAA+ABUAAQALAAoAAAA+ABQAAQALAAkAAAA9ABgAAQALAAsAAAA9ABcAAQALAAoAAAA9ABYAAQALAAoAAAA9ABUAAQALAAoAAAA9ABQAAQALAAkAAAA8ABgAAQALAAsAAAA8ABcAAQALAAoAAAA8ABYAAQALAAoAAAA8ABUAAQALAAoAAAA8ABQAAQALAAkAAAA7ABgAAQALAAsAAAA7ABcAAQALAAoAAAA7ABYAAQALAAoAAAA7ABUAAQALAAoAAAA7ABQAAQALAAkAAAA6ABgAAQALAAsAAAA6ABcAAQALAAoAAAA6ABYAAQALAAoAAAA6ABUAAQALAAoAAAA6ABQAAQALAAkAAAA5ABgAAQAKAAsAAAA5ABcAAQAKAAoAAAA5ABYAAQAKAAoAAAA5ABUAAQAKAAoAAAA5ABQAAQAKAAkAAAA=")
-tile_set = SubResource("TileSet_oi3di")
-
-[node name="player" parent="." unique_id=2100694750 instance=ExtResource("3_i2041")]
-unique_name_in_owner = true
-position = Vector2(43, 327)
-
-[node name="Coin" parent="." unique_id=1120861964 instance=ExtResource("4_xy4tn")]
-position = Vector2(1078, 335)
-
-[node name="level area" type="Area2D" parent="." unique_id=51920897]
-visible = false
-position = Vector2(247, 180)
-gravity_space_override = 3
-script = ExtResource("5_usj0q")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="level area" unique_id=1501062609]
-position = Vector2(394.5, 291)
-shape = SubResource("RectangleShape2D_0b4ue")
-
-[node name="TutorialManager" type="Node" parent="." unique_id=257487729]
-unique_name_in_owner = true
-script = ExtResource("7_xy4tn")
-tutorial_scenes = Array[PackedScene]([ExtResource("8_usj0q")])
-
-[connection signal="collected" from="Coin" to="." method="_on_coin_collected"]
-[connection signal="body_exited" from="level area" to="level area" method="_on_body_exited"]
-[connection signal="left" from="level area" to="." method="_on_level_area_left"]

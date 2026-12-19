@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tgesf76n63wl"]
 
-[ext_resource type="Script" uid="uid://cvriyd2rn4ye2" path="res://coin.gd" id="1_0t63x"]
+[ext_resource type="Script" uid="uid://cvriyd2rn4ye2" path="res://scenes/game/levelAssets/coin.gd" id="1_0t63x"]
 [ext_resource type="Texture2D" uid="uid://n28qm3lllo3m" path="res://textures/kenney_1-bit-platformer-pack/Tiles/Transparent/tile_0002.png" id="2_0t63x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oi3di"]
