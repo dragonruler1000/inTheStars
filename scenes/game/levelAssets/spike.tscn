@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bpuqx86pg6g0i"]
+
+[ext_resource type="Texture2D" uid="uid://r5fh3iibue3t" path="res://textures/kenney_1-bit-platformer-pack/Tiles/Transparent/tile_0183.png" id="1_f20co"]
+[ext_resource type="Script" uid="uid://c1cwihmsddnc0" path="res://scenes/game/levelAssets/spike.gd" id="1_ue3sp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbjn1"]
+size = Vector2(14, 7)
+
+[node name="Spike" type="Area2D" unique_id=1203372387]
+script = ExtResource("1_ue3sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2036102051]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_mbjn1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=490151539]
+texture = ExtResource("1_f20co")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

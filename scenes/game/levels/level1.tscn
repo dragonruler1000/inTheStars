@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bg1bl0vuapjeg" path="res://scenes/game/tutorials/tutorial_1.tscn" id="8_usj0q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0b4ue"]
-size = Vector2(1977, 672)
+size = Vector2(1977, 794)
 
 [node name="level1" type="Node2D" unique_id=2034059574]
 script = ExtResource("1_jc0qb")
@@ -27,14 +27,13 @@ position = Vector2(43, 327)
 position = Vector2(1078, 335)
 
 [node name="level area" type="Area2D" parent="." unique_id=51920897]
-visible = false
 position = Vector2(247, 180)
 gravity_space_override = 3
 script = ExtResource("5_usj0q")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level area" unique_id=1501062609]
-position = Vector2(394.5, 291)
+position = Vector2(394.5, 230)
 shape = SubResource("RectangleShape2D_0b4ue")
 
 [node name="TutorialManager" type="Node" parent="." unique_id=257487729]
@@ -42,6 +41,4 @@ unique_name_in_owner = true
 script = ExtResource("7_xy4tn")
 tutorial_scenes = Array[PackedScene]([ExtResource("8_usj0q")])
 
-[connection signal="collected" from="Coin" to="." method="_on_coin_collected"]
 [connection signal="body_exited" from="level area" to="level area" method="_on_body_exited"]
-[connection signal="left" from="level area" to="." method="_on_level_area_left"]

@@ -2,18 +2,18 @@
 ## Collaborators
 
 ### Role
-[Zachariah Jsckson](https://github.com/dragonruler1000)
+[Zachariah Jackson](https://github.com/dragonruler1000)
 
 ## Sourced
 ### Asset Type
 #### Use Case
-Author: [kenny](kenney.nl)  
+Author: [Kenny](kenney.nl)  
 Source: [kenney.nl: 1-bit-platformer-pack](https://kenney.nl/assets/1-bit-platformer-pack)  
 License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
 
 #### Godot Engine Logo
 Author: Andrea Calabró  
-Source: [godotengine.org : press](https://godotengine.org/press/)  
+Source: [godotengine.org: press](https://godotengine.org/press/)  
 License: [CC BY 4.0 International](https://github.com/godotengine/godot/blob/master/LOGO_LICENSE.txt) 
 
 ## Tools

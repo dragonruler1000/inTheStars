@@ -45,4 +45,3 @@ tile_map_data = PackedByteArray("AAAQABkAAQAMAAsAAAAQABgAAQAMAAoAAAAQABcAAQAMAAk
 tile_set = ExtResource("6_38db7")
 
 [connection signal="body_exited" from="level area" to="level area" method="_on_body_exited"]
-[connection signal="left" from="level area" to="." method="_on_level_area_left"]
