@@ -10,6 +10,7 @@ size = Vector2(14, 7)
 script = ExtResource("1_ue3sp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2036102051]
+visible = false
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_mbjn1")
 
